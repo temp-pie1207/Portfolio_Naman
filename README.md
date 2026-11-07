@@ -21,7 +21,7 @@
     <a href="https://naman-portfolio-theta.vercel.app"><strong>Explore Live Website ↗</strong></a> •
     <a href="https://github.com/temp-pie1207/Portfolio_Naman">GitHub Repository</a> •
     <a href="https://www.instagram.com/namanwuv_/">Instagram</a> •
-    <a href="https://leetcode.com/u/Naman2109/">LeetCode</a> •
+    <a href="https://leetcode.com/u/Naman_1207/">LeetCode</a> •
     <a href="mailto:namankashyap484@gmail.com">Contact</a>
   </p>
 
@@ -195,7 +195,7 @@ npx vercel --prod --yes
 - 🐙 **GitHub**: [@temp-pie1207](https://github.com/temp-pie1207)
 - 📁 **Repository**: [temp-pie1207/Portfolio_Naman](https://github.com/temp-pie1207/Portfolio_Naman)
 - 📸 **Instagram**: [@namanwuv_](https://www.instagram.com/namanwuv_/)
-- 💻 **LeetCode**: [Naman2109](https://leetcode.com/u/Naman2109/)
+- 💻 **LeetCode**: [Naman_1207](https://leetcode.com/u/Naman_1207/)
 - ✉️ **Email**: [namankashyap484@gmail.com](mailto:namankashyap484@gmail.com)
 
 ---

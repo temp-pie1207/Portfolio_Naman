@@ -1,6 +1,12 @@
 {
   "framework": null,
   "buildCommand": null,
-  "outputDirectory": "."
+  "outputDirectory": ".",
+  "redirects": [
+    {
+      "source": "/leetcode",
+      "destination": "https://leetcode.com/u/Naman_1207/",
+      "permanent": false
+    }
+  ]
 }
-
