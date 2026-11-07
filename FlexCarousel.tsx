@@ -135,7 +135,7 @@ export const DEFAULT_ITEMS: FlexCarouselItem[] = [
     title: 'JARVIS Voice & OS Agent',
     subtitle: 'Autonomous Multimodal AI & System Control',
     description: 'Autonomous AI assistant linking multimodal LLMs (GPT-4o, HuggingGPT) with low-latency conversational voice synthesis via ElevenLabs and deep OS automation (bash execution, WhatsApp, Gmail, Calendar, file operations).',
-    link: 'https://github.com/temp-pie1207/JARVIS',
+    link: 'https://jarvis-web-gold.vercel.app',
     deliverables: ['Autonomous Multimodal LLM Orchestrator (GPT-4o + HuggingGPT)', 'Low-Latency ElevenLabs Conversational Voice Pipeline', 'Direct OS & Bash Subprocess Execution Layer', 'WhatsApp, Gmail API & Google Calendar Integrations'],
     tools: ['Python', 'OpenAI GPT-4o', 'ElevenLabs API', 'HuggingGPT', 'FastAPI', 'AsyncIO', 'Bash'],
     stats: 'Nov 2026 • Real-Time Voice Synthesis • Full Host OS Automation'
@@ -146,7 +146,7 @@ export const DEFAULT_ITEMS: FlexCarouselItem[] = [
     title: 'TraffiSense Road Safety',
     subtitle: 'AI Traffic Violation Detection & E-Challan Sentry',
     description: 'Computer-vision traffic sentry fine-tuned on the Indian Driving Dataset (33.5k+ images). Detects helmet and triple-riding violations, tracks vehicles, reads plates via OCR (99.4% recall), issues photographic e-challans, and runs PRAVAH adaptive signal control.',
-    link: 'https://github.com/temp-pie1207/traffic-violation-system',
+    link: 'https://traffisense-dashboard.vercel.app',
     deliverables: ['YOLO11 Helmet & Triple-Riding Leakage-Free Vision Models', 'Fast-Plate License Recognition (99.4% Recall, 95.4% Char)', 'Automated E-Challan Generation with Photographic Proof', 'PRAVAH Adaptive Traffic Signal Simulation (-52% Wait Time)'],
     tools: ['Python', 'YOLO11', 'PyTorch', 'OpenCV', 'FastAPI', 'CLIP ViT-B/16', 'IDD Dataset'],
     stats: 'Nov 2026 • 99.4% Plate Recall • mAP50 0.767 Helmet Model'
