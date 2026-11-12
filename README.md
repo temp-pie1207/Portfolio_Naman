@@ -63,6 +63,20 @@
 
 ---
 
+## ✦ Featured Engineering Projects & Live Demos
+
+Every project embedded in this portfolio is accompanied by open-source code and an active production deployment:
+
+| Project | Tech Stack | Live Demo | Repository | Description |
+|:---|:---|:---:|:---:|:---|
+| **JARVIS (HuggingGPT)** | Python, Vue 3, Vite, Transformers, ElevenLabs | [**Launch Demo ↗**](https://jarvis-web-gold.vercel.app) | [GitHub ↗](https://github.com/temp-pie1207/JARVIS) | Autonomous AI agent orchestrating LLMs as controllers and 100+ HuggingFace multimodal models for vision, speech, and task execution. |
+| **TraffiSense & PRAVAH** | PyTorch, YOLO11s, OpenCV, React, Three.js | [**Launch Dashboard ↗**](https://traffisense-dashboard.vercel.app)<br>[**3D Simulator ↗**](https://pravah-3d-simulator.vercel.app) | [GitHub ↗](https://github.com/temp-pie1207/traffic-violation-system) | AI-powered traffic violation detector (helmet, triple-riding, red-light, plates) with PRAVAH adaptive signal digital twin. |
+| **4SLAYERS AI Fraud** | FastAPI, React 19, Three.js, MongoDB, NLP | [**Launch Demo ↗**](https://4slayers.vercel.app) | [GitHub ↗](https://github.com/temp-pie1207/4slayers) | Hackathon-winning multimodal AI fraud detection engine analyzing SMS, QR, payment signals, and topological Scam DNA graphs. |
+| **Nexus Cybernetics 3D** | React 19, Three.js, R3F, Drei, Web Audio | [**Launch Demo ↗**](https://3d-branding-page.vercel.app) | [GitHub ↗](https://github.com/temp-pie1207/3d-branding-page) | Futuristic cyberpunk 3D branding experience with real-time GLSL monolith shaders, interactive telemetry, and procedural sound. |
+| **Davies Editorial Portfolio** | Three.js r180, Bootstrap 5, WebGL Shaders | [**Launch V1 ↗**](https://davies-ten.vercel.app)<br>[**Launch V2 ↗**](https://davies-ten.vercel.app/version-2) | [GitHub ↗](https://github.com/temp-pie1207/naman-portfolio) | High-contrast editorial portfolio featuring 6 ThreeUI production shader components and deep tactile interaction. |
+
+---
+
 ## ✦ Key Features & Architecture
 
 ### 1. ⚔️ ThreeUI `<DarkSoulsHoloCard />` (Variant: `ashen-one`)
