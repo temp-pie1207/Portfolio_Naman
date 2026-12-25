@@ -202,82 +202,61 @@
   <!-- Notification Toast Container -->
   <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- ============================================================
-       OPENING STAGE: ThreeUI <DarkSoulsHoloCard variant="ashen-one" />
-       ============================================================ -->
-  <section id="opening-stage" class="relative w-full h-screen bg-[#050404] select-none z-30">
-    <!-- Viewport for full-screen Holo Card Stage -->
-    <div id="holo-sticky-viewport" class="relative w-full h-full overflow-hidden flex items-center justify-center bg-[#050404]">
-      
-      <!-- 3D Holo Card Mount -->
-      <div id="holo-card-mount" class="w-full h-full relative transition-transform duration-100 ease-out will-change-transform will-change-opacity"></div>
-
-      <!-- Ambient Vignette Overlays -->
-      <div class="pointer-events-none absolute inset-0 bg-radial from-transparent via-transparent to-black/70"></div>
-      <div class="pointer-events-none absolute bottom-0 left-0 right-0 h-44 bg-gradient-to-t from-[#050404] via-[#050404]/80 to-transparent"></div>
-
-      <!-- Floating "SCROLL TO ENTER PORTFOLIO" Prompt -->
-      <div id="holo-enter-prompt" class="absolute bottom-8 left-1/2 -translate-x-1/2 z-40 flex flex-col items-center gap-2 cursor-pointer transition-all duration-500 pointer-events-auto opacity-0" onclick="window.enterPortfolio && window.enterPortfolio()">
-        <div class="flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-black/85 hover:bg-black text-amber-200 border border-amber-500/40 hover:border-amber-400 shadow-[0_0_25px_rgba(217,119,6,0.35)] backdrop-blur-md transition-all duration-300 transform hover:scale-105 active:scale-95">
-          <span class="text-[11px] font-mono tracking-[0.22em] uppercase font-bold text-amber-100">
-            SCROLL TO ENTER PORTFOLIO
-          </span>
-          <svg class="w-4 h-4 text-amber-400 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-          </svg>
-        </div>
-        <span class="text-[9px] font-mono tracking-widest text-neutral-400/80 uppercase">
-          DRAG TO ROTATE &bull; DBL CLICK TO FLIP &bull; SCROLL TO ENTER
-        </span>
-      </div>
-    </div>
-  </section>
-
   <!-- BEGIN: Navigation Header -->
-  <header class="relative z-40 bg-[#FAFAFA] transition-all duration-300 w-full pt-6 pb-4 px-6 md:px-14 max-w-[1400px] mx-auto flex items-center justify-between" data-purpose="site-navigation">
+  <header class="relative z-40 bg-[#FAFAFA] transition-all duration-300 w-full pt-6 pb-4 px-6 md:px-10 xl:px-14 max-w-[1400px] mx-auto flex items-center justify-between gap-4" data-purpose="site-navigation">
     <!-- Brand Wordmark -->
-    <a class="group font-black text-2xl md:text-3xl lg:text-4xl tracking-tighter text-black flex items-center" href="#home">
+    <a class="group font-black text-2xl md:text-3xl lg:text-4xl tracking-tighter text-black flex items-center shrink-0" href="#home">
       <span>NAMAN</span>
       <span class="inline-block w-2.5 h-2.5 md:w-3 md:h-3 bg-black rounded-full ml-1.5 transition-transform group-hover:scale-150 duration-200"></span>
     </a>
 
     <!-- Center Navigation Links (Pill with no unwanted wrapping) -->
-    <nav class="hidden md:flex items-center gap-1 p-1 bg-white/95 border border-[#E2E2E2] rounded-full shadow-sm text-xs font-semibold tracking-wider text-neutral-600">
-      <a id="nav-home" class="nav-link px-4 py-2 rounded-full border border-neutral-300 text-black hover:border-black transition whitespace-nowrap" href="#home">HOME</a>
-      <a id="nav-about" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#about">ABOUT ME</a>
-      <a id="nav-experience" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#experience">EXPERIENCE</a>
-      <a id="nav-skills" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#skills">SKILLS</a>
-      <a id="nav-projects" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#projects">PROJECTS</a>
-      <a id="nav-landing-pages" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#landing-pages">LANDING PAGES</a>
-      <a id="nav-services" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#services">SERVICES</a>
+    <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1 p-1 bg-white/95 border border-[#E2E2E2] rounded-full shadow-sm text-[11px] xl:text-xs font-semibold tracking-wider text-neutral-600">
+      <a id="nav-home" class="nav-link px-2.5 xl:px-4 py-2 rounded-full border border-neutral-300 text-black hover:border-black transition whitespace-nowrap" href="#home">HOME</a>
+      <a id="nav-about" class="nav-link px-2.5 xl:px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#about">ABOUT ME</a>
+      <a id="nav-experience" class="nav-link px-2.5 xl:px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#experience">EXPERIENCE</a>
+      <a id="nav-skills" class="nav-link px-2.5 xl:px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#skills">SKILLS</a>
+      <a id="nav-projects" class="nav-link px-2.5 xl:px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#projects">PROJECTS</a>
+      <a id="nav-landing-pages" class="nav-link px-2.5 xl:px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#landing-pages">LANDING PAGES</a>
+      <a id="nav-services" class="nav-link px-2.5 xl:px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#services">SERVICES</a>
     </nav>
 
-    <!-- Right Social & Menu Links -->
-    <div class="flex items-center gap-1.5 md:gap-2 p-1.5 bg-white/95 border border-[#E2E2E2] rounded-full shadow-sm">
-      <!-- Instagram (@namanwuv_) -->
-      <a class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-neutral-100 transition text-neutral-700 hover:text-black" href="https://www.instagram.com/namanwuv_/" target="_blank" rel="noopener" title="Instagram: @namanwuv_">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect height="18" rx="5" ry="5" width="18" x="3" y="3"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
-      </a>
-
-      <!-- GitHub -->
-      <a class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-neutral-100 transition text-neutral-700 hover:text-black" href="https://github.com/temp-pie1207" target="_blank" rel="noopener" title="GitHub: temp-pie1207">
-        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-      </a>
-
-      <!-- LeetCode -->
-      <a class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-neutral-100 transition text-neutral-700 hover:text-black" href="https://leetcode.com/u/Naman_1207/" target="_blank" rel="noopener" title="LeetCode Profile: Naman_1207">
-        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.26a1.375 1.375 0 0 0-.005 1.946 1.376 1.376 0 0 0 1.946 0l5.405-5.822A1.374 1.374 0 0 0 13.483 0zm-4.18 5.755a1.375 1.375 0 0 0-.97.404L2.097 12.2a1.375 1.375 0 0 0 0 1.946l6.236 6.041a1.376 1.376 0 0 0 1.946 0 1.375 1.375 0 0 0 0-1.946L4.74 12.873l5.534-5.172a1.375 1.375 0 0 0-.971-1.946zm7.733 4.148c-.76 0-1.376.616-1.376 1.376v2.106a1.376 1.376 0 1 0 2.752 0v-2.106c0-.76-.616-1.376-1.376-1.376zm-3.076 4.966a1.376 1.376 0 0 0-.97.404l-3.32 3.32a1.376 1.376 0 1 0 1.946 1.946l3.32-3.32a1.376 1.376 0 0 0-.976-2.35z"/></svg>
-      </a>
-
-      <!-- Email -->
-      <a class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-neutral-100 transition text-neutral-700 hover:text-black" href="mailto:namankashyap484@gmail.com" title="Email: namankashyap484@gmail.com">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-      </a>
-
-      <!-- Mobile Hamburger Button -->
-      <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Open Menu" class="md:hidden w-8 h-8 rounded-full flex items-center justify-center hover:bg-neutral-100 transition text-neutral-700 ml-1">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="4" x2="20" y1="7" y2="7"></line><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="17" y2="17"></line></svg>
+    <!-- Right Social, Card & Menu Links -->
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="header-my-card-btn" type="button" onclick="window.openHoloCard && window.openHoloCard()" class="hidden xl:inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#0D0D0D] text-white hover:bg-neutral-800 border border-black text-[11px] font-bold tracking-[0.16em] uppercase shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-95 whitespace-nowrap">
+        <svg class="w-3.5 h-3.5 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="4" y="2" width="16" height="20" rx="2.5"></rect>
+          <path d="M12 7l1.2 2.8L16 11l-2.8 1.2L12 15l-1.2-2.8L8 11l2.8-1.2L12 7z" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span>MY CARD</span>
       </button>
+
+      <div class="flex items-center gap-1.5 md:gap-2 p-1.5 bg-white/95 border border-[#E2E2E2] rounded-full shadow-sm">
+        <!-- Instagram (@namanwuv_) -->
+        <a class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-neutral-100 transition text-neutral-700 hover:text-black" href="https://www.instagram.com/namanwuv_/" target="_blank" rel="noopener" title="Instagram: @namanwuv_">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect height="18" rx="5" ry="5" width="18" x="3" y="3"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+        </a>
+
+        <!-- GitHub -->
+        <a class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-neutral-100 transition text-neutral-700 hover:text-black" href="https://github.com/temp-pie1207" target="_blank" rel="noopener" title="GitHub: temp-pie1207">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        </a>
+
+        <!-- LeetCode -->
+        <a class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-neutral-100 transition text-neutral-700 hover:text-black" href="https://leetcode.com/u/Naman_1207/" target="_blank" rel="noopener" title="LeetCode Profile: Naman_1207">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.26a1.375 1.375 0 0 0-.005 1.946 1.376 1.376 0 0 0 1.946 0l5.405-5.822A1.374 1.374 0 0 0 13.483 0zm-4.18 5.755a1.375 1.375 0 0 0-.97.404L2.097 12.2a1.375 1.375 0 0 0 0 1.946l6.236 6.041a1.376 1.376 0 0 0 1.946 0 1.375 1.375 0 0 0 0-1.946L4.74 12.873l5.534-5.172a1.375 1.375 0 0 0-.971-1.946zm7.733 4.148c-.76 0-1.376.616-1.376 1.376v2.106a1.376 1.376 0 1 0 2.752 0v-2.106c0-.76-.616-1.376-1.376-1.376zm-3.076 4.966a1.376 1.376 0 0 0-.97.404l-3.32 3.32a1.376 1.376 0 1 0 1.946 1.946l3.32-3.32a1.376 1.376 0 0 0-.976-2.35z"/></svg>
+        </a>
+
+        <!-- Email -->
+        <a class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-neutral-100 transition text-neutral-700 hover:text-black" href="mailto:namankashyap484@gmail.com" title="Email: namankashyap484@gmail.com">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        </a>
+
+        <!-- Mobile Hamburger Button -->
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Open Menu" class="lg:hidden w-8 h-8 rounded-full flex items-center justify-center hover:bg-neutral-100 transition text-neutral-700 ml-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="4" x2="20" y1="7" y2="7"></line><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="17" y2="17"></line></svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -299,6 +278,7 @@
           <a onclick="toggleMobileMenu()" href="#projects" class="py-2 border-b border-neutral-100 hover:text-neutral-500">PROJECTS</a>
           <a onclick="toggleMobileMenu()" href="#landing-pages" class="py-2 border-b border-neutral-100 hover:text-neutral-500">LANDING PAGES</a>
           <a onclick="toggleMobileMenu()" href="#services" class="py-2 border-b border-neutral-100 hover:text-neutral-500">SERVICES</a>
+          <button id="mobile-my-card-btn" type="button" onclick="toggleMobileMenu(); window.openHoloCard && window.openHoloCard();" class="py-2 border-b border-neutral-100 text-left font-bold tracking-wider uppercase text-black hover:text-neutral-500">MY CARD</button>
           <a onclick="toggleMobileMenu(); openContactModal();" href="javascript:void(0)" class="py-2 text-black hover:underline">CONTACT</a>
         </nav>
       </div>
@@ -333,11 +313,20 @@
           <span class="block text-3xl md:text-4xl lg:text-5xl font-black tracking-tighter uppercase text-black leading-none">NAMAN</span>
           <span class="block text-[11px] md:text-xs font-bold tracking-widest uppercase text-neutral-500 mt-2">FULL STACK &amp; AI/ML</span>
         </div>
-        <a class="circle-btn w-14 h-14 md:w-16 md:h-16 border-neutral-300" href="#about" aria-label="Scroll to About Section">
-          <svg class="w-5 h-5 text-neutral-800 transform rotate-45" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round"></path>
-          </svg>
-        </a>
+        <div class="flex items-center gap-3.5">
+          <a class="circle-btn w-14 h-14 md:w-16 md:h-16 border-neutral-300 shrink-0" href="#about" aria-label="Scroll to About Section">
+            <svg class="w-5 h-5 text-neutral-800 transform rotate-45" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </a>
+          <button id="hero-my-card-btn" type="button" onclick="window.openHoloCard && window.openHoloCard()" class="inline-flex items-center gap-2.5 px-6 h-14 md:h-16 rounded-full bg-[#0D0D0D] text-white hover:bg-neutral-800 border border-black text-xs font-bold tracking-[0.18em] uppercase shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 active:scale-95 whitespace-nowrap cursor-pointer">
+            <svg class="w-4 h-4 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="2" width="16" height="20" rx="2.5"></rect>
+              <path d="M12 7l1.2 2.8L16 11l-2.8 1.2L12 15l-1.2-2.8L8 11l2.8-1.2L12 7z" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span>MY CARD</span>
+          </button>
+        </div>
       </div>
 
       <!-- Center Column: Stylized Black and White Headshot (in front of text) -->
@@ -1073,6 +1062,21 @@
     </div>
   </div>
 
+  <!-- MODAL: DarkSoulsHoloCard Interactive Experience (Opened on "My Card" click) -->
+  <div id="holo-card-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="The Ashen One Holographic Card" class="hidden fixed inset-0 z-50 bg-[#050404] opacity-0 pointer-events-none transition-opacity duration-300 select-none">
+    <!-- 3D Holo Card Mount -->
+    <div id="holo-card-mount" class="w-full h-full relative"></div>
+
+    <!-- Ambient Vignette Overlay -->
+    <div class="pointer-events-none absolute inset-0 bg-radial from-transparent via-transparent to-black/60"></div>
+
+    <!-- Top-Right Back / Close Button -->
+    <button id="holo-close-btn" type="button" onclick="window.closeHoloCard && window.closeHoloCard()" aria-label="Close holographic card" class="absolute top-6 right-6 z-40 inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-black/80 hover:bg-black text-amber-100 border border-amber-500/40 hover:border-amber-400 shadow-[0_0_24px_rgba(217,119,6,0.28)] backdrop-blur-md transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer">
+      <span class="text-[11px] font-mono tracking-[0.2em] uppercase font-bold">BACK TO PORTFOLIO</span>
+      <span class="text-xs text-amber-300 leading-none">✕</span>
+    </button>
+  </div>
+
   <!-- JAVASCRIPT: Comprehensive Interactivity -->
   <script>
     // Cart state
@@ -1656,24 +1660,23 @@
       startWorksWheel();
     }
   </script>
-  <!-- DarkSoulsHoloCard Opening Stage Initialization -->
+  <!-- DarkSoulsHoloCard Modal Controller (Opened via "My Card" button) -->
   <script type="module">
-    import { setupHoloOpeningStage } from './dark-souls-holo-card.js';
+    import { setupHoloCardModal } from './dark-souls-holo-card.js';
 
-    function startHoloStage() {
-      setupHoloOpeningStage({
-        stageId: 'opening-stage',
-        viewportId: 'holo-sticky-viewport',
+    function startHoloModal() {
+      setupHoloCardModal({
+        modalId: 'holo-card-modal',
         mountId: 'holo-card-mount',
-        promptId: 'holo-enter-prompt',
+        closeBtnId: 'holo-close-btn',
         variant: 'ashen-one'
       });
     }
 
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', startHoloStage);
+      document.addEventListener('DOMContentLoaded', startHoloModal);
     } else {
-      startHoloStage();
+      startHoloModal();
     }
   </script>
   <script type="module" src="./scroll-expand-media.js"></script>

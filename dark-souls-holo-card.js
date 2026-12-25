@@ -73,9 +73,11 @@ export function initDarkSoulsHoloCard(container, options = {}) {
 
   container.appendChild(iframe);
 
+  let observer = null;
+
   // IntersectionObserver to pause/resume
   if (typeof IntersectionObserver !== 'undefined') {
-    const observer = new IntersectionObserver(([entry]) => {
+    observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) {
         container.setAttribute('data-state', 'paused');
       } else if (iframe.style.opacity === '1') {
@@ -89,7 +91,145 @@ export function initDarkSoulsHoloCard(container, options = {}) {
     container,
     iframe,
     destroy() {
+      if (observer) {
+        observer.disconnect();
+        observer = null;
+      }
       container.innerHTML = '';
+    }
+  };
+}
+
+/**
+ * Orchestrates the on-demand DarkSoulsHoloCard modal triggered from the
+ * "My Card" button, keeping the main portfolio directly accessible on load.
+ */
+export function setupHoloCardModal({
+  modalId = 'holo-card-modal',
+  mountId = 'holo-card-mount',
+  closeBtnId = 'holo-close-btn',
+  variant = 'ashen-one'
+} = {}) {
+  const modal = document.getElementById(modalId);
+  const mount = document.getElementById(mountId);
+  const closeBtn = document.getElementById(closeBtnId);
+
+  if (!modal || !mount) return null;
+
+  let isOpen = false;
+  let cardInstance = null;
+  let cleanupTimer = null;
+  let prevHtmlOverflow = '';
+  let prevBodyOverflow = '';
+
+  function closeHoloCard() {
+    if (!isOpen) return;
+    isOpen = false;
+
+    document.documentElement.style.overflow = prevHtmlOverflow;
+    document.body.style.overflow = prevBodyOverflow;
+
+    modal.style.pointerEvents = 'none';
+    modal.classList.remove('opacity-100', 'pointer-events-auto');
+    modal.classList.add('opacity-0', 'pointer-events-none');
+    modal.setAttribute('aria-hidden', 'true');
+
+    mount.style.pointerEvents = 'none';
+    if (closeBtn) closeBtn.style.pointerEvents = 'none';
+    if (cardInstance?.iframe) {
+      cardInstance.iframe.style.pointerEvents = 'none';
+    }
+
+    if (cleanupTimer) clearTimeout(cleanupTimer);
+    cleanupTimer = setTimeout(() => {
+      cleanupTimer = null;
+      if (!isOpen) {
+        modal.classList.add('hidden');
+        if (cardInstance) {
+          cardInstance.destroy();
+          cardInstance = null;
+        }
+      }
+    }, 320);
+  }
+
+  function openHoloCard() {
+    if (isOpen) return;
+
+    if (cleanupTimer) {
+      clearTimeout(cleanupTimer);
+      cleanupTimer = null;
+    }
+    if (cardInstance) {
+      cardInstance.destroy();
+      cardInstance = null;
+    }
+
+    isOpen = true;
+    prevHtmlOverflow = document.documentElement.style.overflow;
+    prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+
+    modal.classList.remove('hidden');
+    void modal.offsetWidth;
+    modal.style.pointerEvents = 'auto';
+    modal.classList.remove('opacity-0', 'pointer-events-none');
+    modal.classList.add('opacity-100', 'pointer-events-auto');
+    modal.setAttribute('aria-hidden', 'false');
+
+    mount.style.pointerEvents = 'auto';
+    if (closeBtn) closeBtn.style.pointerEvents = 'auto';
+
+    cardInstance = initDarkSoulsHoloCard(mount, {
+      variant,
+      onReady: () => {
+        if (!isOpen && cardInstance?.iframe) {
+          cardInstance.iframe.style.pointerEvents = 'none';
+          return;
+        }
+        try {
+          cardInstance?.iframe?.contentWindow?.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeHoloCard();
+          });
+        } catch {
+          // Ignore cross-origin frame access errors if any
+        }
+      }
+    });
+
+    closeBtn?.focus({ preventScroll: true });
+  }
+
+  function handleKeyDown(e) {
+    if (e.key === 'Escape' && isOpen) {
+      closeHoloCard();
+    }
+  }
+
+  closeBtn?.addEventListener('click', closeHoloCard);
+  document.addEventListener('keydown', handleKeyDown);
+
+  window.openHoloCard = openHoloCard;
+  window.closeHoloCard = closeHoloCard;
+
+  return {
+    modal,
+    mount,
+    open: openHoloCard,
+    close: closeHoloCard,
+    destroy() {
+      closeHoloCard();
+      closeBtn?.removeEventListener('click', closeHoloCard);
+      document.removeEventListener('keydown', handleKeyDown);
+      if (cleanupTimer) {
+        clearTimeout(cleanupTimer);
+        cleanupTimer = null;
+      }
+      if (cardInstance) {
+        cardInstance.destroy();
+        cardInstance = null;
+      }
     }
   };
 }
